@@ -102,7 +102,7 @@ def _warm_up() -> None:
 # requests are blocked by the browser's CORS check.
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=os.environ.get("ALLOWED_ORIGIN_REGEX", r"http://localhost:\d+"),
+    allow_origin_regex=r"(http://localhost:\d+|https://.*\.vercel\.app)",
     allow_methods=["*"],
     allow_headers=["*"],
 )
